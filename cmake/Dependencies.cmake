@@ -3,9 +3,8 @@ include(FetchContent)
 # 1. nlohmann_json (header-only JSON for SCPI profiles, plans, C-ABI payloads)
 FetchContent_Declare(
     nlohmann_json
-    GIT_REPOSITORY https://github.com/nlohmann/json.git
-    GIT_TAG        v3.11.3
-    GIT_SHALLOW    TRUE
+    URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 set(JSON_BuildTests OFF CACHE INTERNAL "")
 FetchContent_MakeAvailable(nlohmann_json)
@@ -14,9 +13,8 @@ FetchContent_MakeAvailable(nlohmann_json)
 if(RFLAB_BUILD_TESTS)
     FetchContent_Declare(
         Catch2
-        GIT_REPOSITORY https://github.com/catchorg/Catch2.git
-        GIT_TAG        v3.7.1
-        GIT_SHALLOW    TRUE
+        URL https://github.com/catchorg/Catch2/archive/refs/tags/v3.7.1.tar.gz
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
     )
     FetchContent_MakeAvailable(Catch2)
 endif()

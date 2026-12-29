@@ -1,0 +1,54 @@
+{
+  "profile_id": "anritsu_ma24126a",
+  "manufacturer": "Anritsu",
+  "model": "MA24126A",
+  "idn_match": "MA24126A",
+  "capabilities": {
+    "manufacturer": "Anritsu",
+    "model": "MA24126A",
+    "profile_id": "anritsu_ma24126a",
+    "supported_roles": ["Pin", "Pout"],
+    "freq_range": { "min_hz": 10000000.0, "max_hz": 26000000000.0 },
+    "power_range": { "min_dbm": -60.0, "max_dbm": 20.0 },
+    "supports_pulse": false,
+    "min_pulse_width_s": 0.0,
+    "max_prf_hz": 0.0,
+    "supports_ext_trigger": false,
+    "supports_10mhz_ref": false,
+    "num_channels": 1,
+    "num_ports": 1,
+    "max_voltage_v": 0.0,
+    "max_current_a": 0.0,
+    "min_rbw_hz": 0.0,
+    "settling_time_s": 0.004
+  },
+  "quirks": {
+    "dialect": "scpi",
+    "eol": "\r\n",
+    "nan_overrange_threshold": 9.0e36,
+    "csv_value_column": 0,
+    "force_ascii_data": true,
+    "force_byte_order_swap": true,
+    "init_cont_off_before_fetch": true,
+    "use_opc_sync": true,
+    "drain_error_queue": false,
+    "settling_delay_ms": 2,
+    "probe_min_max_on_connect": false,
+    "probe_opt_on_connect": true,
+    "response_regex": ""
+  },
+  "init_commands": [
+    "*CLS"
+  ],
+  "commands": {
+    "sensor_set_freq": ":SENS:FREQ {hz}",
+    "sensor_trig_source": ":TRIG:SOUR {trig_src}",
+    "sensor_gate_delay": "",
+    "sensor_gate_width": "",
+    "sensor_zero_cal": ":CAL:ZERO:AUTO ONCE",
+    "sensor_init_cont": ":INIT:CONT {en}",
+    "sensor_init": ":INIT:IMM",
+    "sensor_fetch": ":FETC?"
+  },
+  "option_overrides": []
+}

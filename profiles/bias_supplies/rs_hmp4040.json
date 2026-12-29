@@ -1,0 +1,60 @@
+{
+  "profile_id": "rs_hmp4040",
+  "manufacturer": "Rohde & Schwarz",
+  "model": "HMP4040",
+  "idn_match": "HMP4040",
+  "capabilities": {
+    "manufacturer": "Rohde & Schwarz",
+    "model": "HMP4040",
+    "profile_id": "rs_hmp4040",
+    "supported_roles": [
+      "Bias"
+    ],
+    "freq_range": {
+      "min_hz": 0.0,
+      "max_hz": 0.0
+    },
+    "power_range": {
+      "min_dbm": 0.0,
+      "max_dbm": 0.0
+    },
+    "supports_pulse": false,
+    "min_pulse_width_s": 0.0,
+    "max_prf_hz": 0.0,
+    "supports_ext_trigger": false,
+    "supports_10mhz_ref": false,
+    "num_channels": 4,
+    "num_ports": 4,
+    "max_voltage_v": 32.0,
+    "max_current_a": 10.0,
+    "min_rbw_hz": 0.0,
+    "settling_time_s": 0.01
+  },
+  "quirks": {
+    "dialect": "scpi",
+    "eol": "\n",
+    "nan_overrange_threshold": 9e+36,
+    "csv_value_column": 0,
+    "force_ascii_data": true,
+    "force_byte_order_swap": true,
+    "init_cont_off_before_fetch": false,
+    "use_opc_sync": true,
+    "drain_error_queue": true,
+    "settling_delay_ms": 0,
+    "probe_min_max_on_connect": false,
+    "probe_opt_on_connect": true,
+    "response_regex": ""
+  },
+  "init_commands": [
+    "*CLS"
+  ],
+  "commands": {
+    "bias_set_voltage": ":SOUR{ch}:VOLT {v}",
+    "bias_set_current_limit": ":SOUR{ch}:CURR:LIM {ilim}",
+    "bias_set_enable": ":OUTP{ch} {en}",
+    "bias_meas_voltage": ":MEAS{ch}:VOLT?",
+    "bias_meas_current": ":MEAS{ch}:CURR?",
+    "bias_pulse_config": ":SOUR{ch}:PULS {base_v},{pulse_v},{period},{width},{delay},{en}"
+  },
+  "option_overrides": []
+}

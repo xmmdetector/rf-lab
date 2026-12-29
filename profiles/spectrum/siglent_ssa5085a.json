@@ -1,0 +1,66 @@
+{
+  "profile_id": "siglent_ssa5085a",
+  "manufacturer": "Siglent Technologies",
+  "model": "SSA5085A",
+  "idn_match": "SSA5085A",
+  "capabilities": {
+    "manufacturer": "Siglent Technologies",
+    "model": "SSA5085A",
+    "profile_id": "siglent_ssa5085a",
+    "supported_roles": [
+      "SpectrumAnalyzer"
+    ],
+    "freq_range": {
+      "min_hz": 9000.0,
+      "max_hz": 26500000000.0
+    },
+    "power_range": {
+      "min_dbm": -165.0,
+      "max_dbm": 30.0
+    },
+    "supports_pulse": false,
+    "min_pulse_width_s": 0.0,
+    "max_prf_hz": 0.0,
+    "supports_ext_trigger": true,
+    "supports_10mhz_ref": true,
+    "num_channels": 1,
+    "num_ports": 1,
+    "max_voltage_v": 0.0,
+    "max_current_a": 0.0,
+    "min_rbw_hz": 1.0,
+    "settling_time_s": 0.005
+  },
+  "quirks": {
+    "dialect": "scpi",
+    "eol": "\n",
+    "nan_overrange_threshold": 9e+36,
+    "csv_value_column": 0,
+    "force_ascii_data": true,
+    "force_byte_order_swap": true,
+    "init_cont_off_before_fetch": true,
+    "use_opc_sync": true,
+    "drain_error_queue": true,
+    "settling_delay_ms": 0,
+    "probe_min_max_on_connect": false,
+    "probe_opt_on_connect": true,
+    "response_regex": ""
+  },
+  "init_commands": [
+    "*CLS",
+    ":FORM:DATA ASC"
+  ],
+  "commands": {
+    "sa_start": ":SENS:FREQ:STAR {start_hz}",
+    "sa_stop": ":SENS:FREQ:STOP {stop_hz}",
+    "sa_rbw": ":SENS:BAND:RES {rbw}",
+    "sa_points": ":SENS:SWE:POIN {points}",
+    "sa_init_cont": ":INIT:CONT {en}",
+    "sa_init": ":INIT:IMM",
+    "sa_fetch_trace": ":TRAC:DATA? TRACE1",
+    "sa_pn_config": ":SENS:LPL:FREQ:CARR {hz};:SENS:LPL:FREQ:OFFS:STAR {start_hz};:SENS:LPL:FREQ:OFFS:STOP {stop_hz}",
+    "sa_pn_fetch": ":TRAC:LPL:DATA?",
+    "sa_iq_config": ":SENS:FREQ:CENT {hz};:SENS:IQ:SRAT {start_hz};:SENS:IQ:POIN {points}",
+    "sa_iq_fetch": ":FETC:IQ:DATA?"
+  },
+  "option_overrides": []
+}

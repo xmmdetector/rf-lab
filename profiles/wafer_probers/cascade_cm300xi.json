@@ -1,0 +1,57 @@
+{
+  "profile_id": "cascade_cm300xi",
+  "manufacturer": "FormFactor",
+  "model": "CM300xi",
+  "idn_match": "CM300xi",
+  "capabilities": {
+    "manufacturer": "FormFactor",
+    "model": "CM300xi",
+    "profile_id": "cascade_cm300xi",
+    "supported_roles": [
+      "WaferProber"
+    ],
+    "freq_range": {
+      "min_hz": 0.0,
+      "max_hz": 0.0
+    },
+    "power_range": {
+      "min_dbm": 0.0,
+      "max_dbm": 0.0
+    },
+    "supports_pulse": false,
+    "min_pulse_width_s": 0.0,
+    "max_prf_hz": 0.0,
+    "supports_ext_trigger": true,
+    "supports_10mhz_ref": false,
+    "num_channels": 1,
+    "num_ports": 1,
+    "max_voltage_v": 0.0,
+    "max_current_a": 0.0,
+    "min_rbw_hz": 0.0,
+    "settling_time_s": 0.1
+  },
+  "quirks": {
+    "dialect": "scpi",
+    "eol": "\r\n",
+    "nan_overrange_threshold": 9e+36,
+    "csv_value_column": 0,
+    "force_ascii_data": true,
+    "force_byte_order_swap": false,
+    "init_cont_off_before_fetch": false,
+    "use_opc_sync": true,
+    "drain_error_queue": false,
+    "settling_delay_ms": 25,
+    "probe_min_max_on_connect": false,
+    "probe_opt_on_connect": false,
+    "response_regex": ""
+  },
+  "init_commands": [
+    "*CLS"
+  ],
+  "commands": {
+    "prober_move_die": ":PROB:DIE {col},{row}",
+    "prober_contact": ":PROB:CHUC {en}",
+    "prober_get_die": ":PROB:DIE?"
+  },
+  "option_overrides": []
+}

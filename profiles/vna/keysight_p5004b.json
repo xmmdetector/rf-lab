@@ -1,0 +1,64 @@
+{
+  "profile_id": "keysight_p5004b",
+  "manufacturer": "Keysight Technologies",
+  "model": "P5004B",
+  "idn_match": "P5004B",
+  "capabilities": {
+    "manufacturer": "Keysight Technologies",
+    "model": "P5004B",
+    "profile_id": "keysight_p5004b",
+    "supported_roles": [
+      "VNA"
+    ],
+    "freq_range": {
+      "min_hz": 9000.0,
+      "max_hz": 20000000000.0
+    },
+    "power_range": {
+      "min_dbm": -45.0,
+      "max_dbm": 10.0
+    },
+    "supports_pulse": false,
+    "min_pulse_width_s": 0.0,
+    "max_prf_hz": 0.0,
+    "supports_ext_trigger": true,
+    "supports_10mhz_ref": true,
+    "num_channels": 1,
+    "num_ports": 2,
+    "max_voltage_v": 0.0,
+    "max_current_a": 0.0,
+    "min_rbw_hz": 1.0,
+    "settling_time_s": 0.002
+  },
+  "quirks": {
+    "dialect": "scpi",
+    "eol": "\n",
+    "nan_overrange_threshold": 9e+36,
+    "csv_value_column": 0,
+    "force_ascii_data": true,
+    "force_byte_order_swap": true,
+    "init_cont_off_before_fetch": true,
+    "use_opc_sync": true,
+    "drain_error_queue": false,
+    "settling_delay_ms": 0,
+    "probe_min_max_on_connect": false,
+    "probe_opt_on_connect": true,
+    "response_regex": ""
+  },
+  "init_commands": [
+    "*CLS",
+    ":FORM:DATA ASC"
+  ],
+  "commands": {
+    "vna_start": ":SENS:FREQ:STAR {start_hz}",
+    "vna_stop": ":SENS:FREQ:STOP {stop_hz}",
+    "vna_points": ":SENS:SWE:POIN {points}",
+    "vna_ifbw": ":SENS:BAND {ifbw}",
+    "vna_power": ":SOUR:POW {dbm}",
+    "vna_init_cont": ":INIT:CONT {en}",
+    "vna_init": ":INIT:IMM",
+    "vna_fetch_s2p": ":CALC:DATA:S2P?",
+    "vna_fetch_s11": ":CALC:DATA? S11"
+  },
+  "option_overrides": []
+}

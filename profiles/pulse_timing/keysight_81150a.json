@@ -1,0 +1,52 @@
+{
+  "profile_id": "keysight_81150a",
+  "manufacturer": "Keysight Technologies",
+  "model": "81150A",
+  "idn_match": "81150A",
+  "capabilities": {
+    "manufacturer": "Keysight Technologies",
+    "model": "81150A",
+    "profile_id": "keysight_81150a",
+    "supported_roles": ["Chronograph"],
+    "freq_range": { "min_hz": 1.0e-6, "max_hz": 120000000.0 },
+    "power_range": { "min_dbm": 0.0, "max_dbm": 0.0 },
+    "supports_pulse": true,
+    "min_pulse_width_s": 8.0e-9,
+    "max_prf_hz": 50000000.0,
+    "supports_ext_trigger": true,
+    "supports_10mhz_ref": true,
+    "num_channels": 2,
+    "num_ports": 2,
+    "max_voltage_v": 10.0,
+    "max_current_a": 0.2,
+    "min_rbw_hz": 0.0,
+    "settling_time_s": 0.001
+  },
+  "quirks": {
+    "dialect": "scpi",
+    "eol": "\n",
+    "nan_overrange_threshold": 9.0e36,
+    "csv_value_column": 0,
+    "force_ascii_data": true,
+    "force_byte_order_swap": true,
+    "init_cont_off_before_fetch": false,
+    "use_opc_sync": true,
+    "drain_error_queue": false,
+    "settling_delay_ms": 0,
+    "probe_min_max_on_connect": false,
+    "probe_opt_on_connect": true,
+    "response_regex": ""
+  },
+  "init_commands": [
+    "*CLS"
+  ],
+  "commands": {
+    "timing_period": ":PULS:PER {period}",
+    "timing_ch1": ":PULS:DEL1 {delay};:PULS:WIDT1 {width}",
+    "timing_ch2": ":PULS:DEL2 {delay};:PULS:WIDT2 {width}",
+    "timing_ch3": ":PULS:DEL3 {delay};:PULS:WIDT3 {width}",
+    "timing_enable": ":OUTP1 {en};:OUTP2 {en}",
+    "timing_sw_trig": "*TRG"
+  },
+  "option_overrides": []
+}

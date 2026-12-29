@@ -1,0 +1,56 @@
+{
+  "profile_id": "maury_mt983a",
+  "manufacturer": "Maury Microwave",
+  "model": "MT983A",
+  "idn_match": "MT983A",
+  "capabilities": {
+    "manufacturer": "Maury Microwave",
+    "model": "MT983A",
+    "profile_id": "maury_mt983a",
+    "supported_roles": [
+      "LoadPullTuner"
+    ],
+    "freq_range": {
+      "min_hz": 1800000000.0,
+      "max_hz": 18000000000.0
+    },
+    "power_range": {
+      "min_dbm": 0.0,
+      "max_dbm": 50.0
+    },
+    "supports_pulse": false,
+    "min_pulse_width_s": 0.0,
+    "max_prf_hz": 0.0,
+    "supports_ext_trigger": false,
+    "supports_10mhz_ref": false,
+    "num_channels": 1,
+    "num_ports": 1,
+    "max_voltage_v": 0.0,
+    "max_current_a": 0.0,
+    "min_rbw_hz": 0.0,
+    "settling_time_s": 0.05
+  },
+  "quirks": {
+    "dialect": "scpi",
+    "eol": "\r\n",
+    "nan_overrange_threshold": 9e+36,
+    "csv_value_column": 0,
+    "force_ascii_data": true,
+    "force_byte_order_swap": false,
+    "init_cont_off_before_fetch": false,
+    "use_opc_sync": true,
+    "drain_error_queue": false,
+    "settling_delay_ms": 20,
+    "probe_min_max_on_connect": false,
+    "probe_opt_on_connect": false,
+    "response_regex": ""
+  },
+  "init_commands": [
+    "*CLS"
+  ],
+  "commands": {
+    "tuner_set_gamma": ":TUN:GAMM {re},{im},{hz}",
+    "tuner_get_gamma": ":TUN:GAMM?"
+  },
+  "option_overrides": []
+}

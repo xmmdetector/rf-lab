@@ -1,0 +1,31 @@
+# Build & release artifacts
+build/
+out/
+release/
+*.pdb
+*.ilk
+*.obj
+*.exe
+*.dll
+*.lib
+*.exp
+
+# Frontend dependencies & compiled bundle
+apps/rflab-studio/node_modules/
+apps/rflab-studio/dist/
+
+# Python bytecode
+**/__pycache__/
+*.py[cod]
+
+# Runtime exports & logs
+rflab-exports/
+*.jsonl
+
+# IDE / OS metadata
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store
+Thumbs.db

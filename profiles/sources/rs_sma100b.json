@@ -1,0 +1,90 @@
+{
+  "profile_id": "rs_sma100b",
+  "manufacturer": "Rohde & Schwarz",
+  "model": "SMA100B",
+  "idn_match": "SMA100B",
+  "capabilities": {
+    "manufacturer": "Rohde & Schwarz",
+    "model": "SMA100B",
+    "profile_id": "rs_sma100b",
+    "supported_roles": [
+      "Source",
+      "AuxSource"
+    ],
+    "freq_range": {
+      "min_hz": 8000.0,
+      "max_hz": 20000000000.0
+    },
+    "power_range": {
+      "min_dbm": -145.0,
+      "max_dbm": 28.0
+    },
+    "supports_pulse": true,
+    "min_pulse_width_s": 1e-08,
+    "max_prf_hz": 10000000.0,
+    "supports_ext_trigger": true,
+    "supports_10mhz_ref": true,
+    "num_channels": 1,
+    "num_ports": 1,
+    "max_voltage_v": 0.0,
+    "max_current_a": 0.0,
+    "min_rbw_hz": 0.0,
+    "settling_time_s": 0.001
+  },
+  "quirks": {
+    "dialect": "scpi",
+    "eol": "\n",
+    "nan_overrange_threshold": 9e+36,
+    "csv_value_column": 0,
+    "force_ascii_data": true,
+    "force_byte_order_swap": true,
+    "init_cont_off_before_fetch": true,
+    "use_opc_sync": true,
+    "drain_error_queue": true,
+    "settling_delay_ms": 0,
+    "probe_min_max_on_connect": false,
+    "probe_opt_on_connect": true,
+    "response_regex": ""
+  },
+  "init_commands": [
+    "*CLS"
+  ],
+  "commands": {
+    "set_freq": ":SOUR:FREQ {hz}",
+    "get_freq": ":SOUR:FREQ?",
+    "set_power": ":SOUR:POW {dbm}",
+    "get_power": ":SOUR:POW?",
+    "set_rf_enable": ":OUTP {en}",
+    "set_pulse_enable": ":SOUR:PULM:STAT {en}",
+    "set_pulse_period": ":SOUR:PULM:INT:PER {period}",
+    "set_pulse_width": ":SOUR:PULM:INT:PWID {width}",
+    "set_pulse_delay": ":SOUR:PULM:INT:DEL {delay}",
+    "set_pulse_source": ":SOUR:PULM:SOUR {trig_src}",
+    "freq_min_query": ":SOUR:FREQ? MIN",
+    "freq_max_query": ":SOUR:FREQ? MAX",
+    "pow_min_query": ":SOUR:POW? MIN",
+    "pow_max_query": ":SOUR:POW? MAX"
+  },
+  "option_overrides": [
+    {
+      "option_token": "B112",
+      "max_freq_hz": 12750000000.0
+    },
+    {
+      "option_token": "B120",
+      "max_freq_hz": 20000000000.0
+    },
+    {
+      "option_token": "B140",
+      "max_freq_hz": 40000000000.0
+    },
+    {
+      "option_token": "B150",
+      "max_freq_hz": 50000000000.0
+    },
+    {
+      "option_token": "B167",
+      "max_freq_hz": 67000000000.0
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "profile_id": "keithley_2612b",
+  "manufacturer": "Keithley Instruments",
+  "model": "2612B",
+  "idn_match": "2612B",
+  "capabilities": {
+    "manufacturer": "Keithley Instruments",
+    "model": "2612B",
+    "profile_id": "keithley_2612b",
+    "supported_roles": [
+      "Bias"
+    ],
+    "freq_range": {
+      "min_hz": 0.0,
+      "max_hz": 0.0
+    },
+    "power_range": {
+      "min_dbm": 0.0,
+      "max_dbm": 0.0
+    },
+    "supports_pulse": true,
+    "min_pulse_width_s": 0.0001,
+    "max_prf_hz": 5000.0,
+    "supports_ext_trigger": true,
+    "supports_10mhz_ref": false,
+    "num_channels": 2,
+    "num_ports": 2,
+    "max_voltage_v": 200.0,
+    "max_current_a": 10.0,
+    "min_rbw_hz": 0.0,
+    "settling_time_s": 0.002
+  },
+  "quirks": {
+    "dialect": "tsp",
+    "eol": "\n",
+    "nan_overrange_threshold": 9e+36,
+    "csv_value_column": 0,
+    "force_ascii_data": true,
+    "force_byte_order_swap": false,
+    "init_cont_off_before_fetch": false,
+    "use_opc_sync": false,
+    "drain_error_queue": false,
+    "settling_delay_ms": 0,
+    "probe_min_max_on_connect": false,
+    "probe_opt_on_connect": false,
+    "response_regex": ""
+  },
+  "init_commands": [
+    "errorqueue.clear()",
+    "smua.source.func = smua.OUTPUT_DCVOLTS",
+    "smub.source.func = smub.OUTPUT_DCVOLTS"
+  ],
+  "commands": {
+    "identify": "print(\"Keithley Instruments,Model 2612B,\" .. localnode.serialno .. \",\" .. localnode.version)",
+    "reset": "reset()",
+    "bias_set_voltage": "smu{ch_tsp}.source.levelv = {v}",
+    "bias_set_current_limit": "smu{ch_tsp}.source.limiti = {ilim}",
+    "bias_set_enable": "smu{ch_tsp}.source.output = {en_num}",
+    "bias_meas_voltage": "print(smu{ch_tsp}.measure.v())",
+    "bias_meas_current": "print(smu{ch_tsp}.measure.i())",
+    "bias_pulse_config": "if {en_bool} then PulseVMeasureI(smu{ch_tsp}, {base_v}, {pulse_v}, {width}, {toff}, 1) end"
+  },
+  "option_overrides": []
+}

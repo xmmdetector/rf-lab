@@ -1,0 +1,65 @@
+{
+  "profile_id": "siglent_ssg3032x",
+  "manufacturer": "Siglent Technologies",
+  "model": "SSG3032X",
+  "idn_match": "SSG3032X",
+  "capabilities": {
+    "manufacturer": "Siglent Technologies",
+    "model": "SSG3032X",
+    "profile_id": "siglent_ssg3032x",
+    "supported_roles": [
+      "Source",
+      "AuxSource"
+    ],
+    "freq_range": {
+      "min_hz": 9000.0,
+      "max_hz": 3200000000.0
+    },
+    "power_range": {
+      "min_dbm": -110.0,
+      "max_dbm": 20.0
+    },
+    "supports_pulse": true,
+    "min_pulse_width_s": 5e-07,
+    "max_prf_hz": 1000000.0,
+    "supports_ext_trigger": true,
+    "supports_10mhz_ref": true,
+    "num_channels": 1,
+    "num_ports": 1,
+    "max_voltage_v": 0.0,
+    "max_current_a": 0.0,
+    "min_rbw_hz": 0.0,
+    "settling_time_s": 0.008
+  },
+  "quirks": {
+    "dialect": "scpi",
+    "eol": "\n",
+    "nan_overrange_threshold": 9e+36,
+    "csv_value_column": 0,
+    "force_ascii_data": true,
+    "force_byte_order_swap": true,
+    "init_cont_off_before_fetch": true,
+    "use_opc_sync": true,
+    "drain_error_queue": true,
+    "settling_delay_ms": 5,
+    "probe_min_max_on_connect": false,
+    "probe_opt_on_connect": true,
+    "response_regex": ""
+  },
+  "init_commands": [
+    "*CLS"
+  ],
+  "commands": {
+    "set_freq": ":SOUR:FREQ {hz}",
+    "get_freq": ":SOUR:FREQ?",
+    "set_power": ":SOUR:POW {dbm}",
+    "get_power": ":SOUR:POW?",
+    "set_rf_enable": ":OUTP {en}",
+    "set_pulse_enable": ":SOUR:PULM:STAT {en}",
+    "set_pulse_period": ":SOUR:PULM:INT:PER {period}",
+    "set_pulse_width": ":SOUR:PULM:INT:PWID {width}",
+    "set_pulse_delay": ":SOUR:PULM:INT:DEL {delay}",
+    "set_pulse_source": ":SOUR:PULM:SOUR {trig_src}"
+  },
+  "option_overrides": []
+}

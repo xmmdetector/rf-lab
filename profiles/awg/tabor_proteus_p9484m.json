@@ -1,0 +1,57 @@
+{
+  "profile_id": "tabor_proteus_p9484m",
+  "manufacturer": "Tabor Electronics",
+  "model": "P9484M",
+  "idn_match": "P9484M",
+  "capabilities": {
+    "manufacturer": "Tabor Electronics",
+    "model": "P9484M",
+    "profile_id": "tabor_proteus_p9484m",
+    "supported_roles": [
+      "AWG"
+    ],
+    "freq_range": {
+      "min_hz": 0.0,
+      "max_hz": 9000000000.0
+    },
+    "power_range": {
+      "min_dbm": -20.0,
+      "max_dbm": 10.0
+    },
+    "supports_pulse": true,
+    "min_pulse_width_s": 1e-09,
+    "max_prf_hz": 100000000.0,
+    "supports_ext_trigger": true,
+    "supports_10mhz_ref": true,
+    "num_channels": 4,
+    "num_ports": 4,
+    "max_voltage_v": 1.2,
+    "max_current_a": 0.0,
+    "min_rbw_hz": 0.0,
+    "settling_time_s": 0.001
+  },
+  "quirks": {
+    "dialect": "scpi",
+    "eol": "\n",
+    "nan_overrange_threshold": 9e+36,
+    "csv_value_column": 0,
+    "force_ascii_data": true,
+    "force_byte_order_swap": true,
+    "init_cont_off_before_fetch": false,
+    "use_opc_sync": true,
+    "drain_error_queue": false,
+    "settling_delay_ms": 0,
+    "probe_min_max_on_connect": false,
+    "probe_opt_on_connect": false,
+    "response_regex": ""
+  },
+  "init_commands": [
+    "*CLS"
+  ],
+  "commands": {
+    "awg_srate": ":SOUR:ROSC:SRAT {hz}",
+    "awg_load_iq": ":TRAC:IQ:DATA {points}",
+    "awg_enable": ":OUTP {en}"
+  },
+  "option_overrides": []
+}

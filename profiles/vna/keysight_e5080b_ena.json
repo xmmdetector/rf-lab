@@ -1,0 +1,62 @@
+{
+  "profile_id": "keysight_e5080b_ena",
+  "manufacturer": "Keysight Technologies",
+  "model": "E5080B",
+  "idn_match": "E5080B",
+  "capabilities": {
+    "manufacturer": "Keysight Technologies",
+    "model": "E5080B",
+    "profile_id": "keysight_e5080b_ena",
+    "supported_roles": ["VNA"],
+    "freq_range": { "min_hz": 9000.0, "max_hz": 20000000000.0 },
+    "power_range": { "min_dbm": -90.0, "max_dbm": 10.0 },
+    "supports_pulse": false,
+    "min_pulse_width_s": 0.0,
+    "max_prf_hz": 0.0,
+    "supports_ext_trigger": true,
+    "supports_10mhz_ref": true,
+    "num_channels": 1,
+    "num_ports": 4,
+    "max_voltage_v": 0.0,
+    "max_current_a": 0.0,
+    "min_rbw_hz": 1.0,
+    "settling_time_s": 0.002
+  },
+  "quirks": {
+    "dialect": "scpi",
+    "eol": "\n",
+    "nan_overrange_threshold": 9.0e36,
+    "csv_value_column": 0,
+    "force_ascii_data": true,
+    "force_byte_order_swap": true,
+    "init_cont_off_before_fetch": true,
+    "use_opc_sync": true,
+    "drain_error_queue": false,
+    "settling_delay_ms": 0,
+    "probe_min_max_on_connect": false,
+    "probe_opt_on_connect": true,
+    "response_regex": ""
+  },
+  "init_commands": [
+    "*CLS",
+    ":FORM:DATA ASC"
+  ],
+  "commands": {
+    "vna_start": ":SENS:FREQ:STAR {start_hz}",
+    "vna_stop": ":SENS:FREQ:STOP {stop_hz}",
+    "vna_points": ":SENS:SWE:POIN {points}",
+    "vna_ifbw": ":SENS:BAND {ifbw}",
+    "vna_power": ":SOUR:POW {dbm}",
+    "vna_init_cont": ":INIT:CONT {en}",
+    "vna_init": ":INIT:IMM",
+    "vna_fetch_s2p": ":CALC:DATA:S2P?",
+    "vna_fetch_s11": ":CALC:DATA? S11"
+  },
+  "option_overrides": [
+    { "option_token": "204", "max_freq_hz": 4500000000.0 },
+    { "option_token": "209", "max_freq_hz": 9000000000.0 },
+    { "option_token": "220", "max_freq_hz": 20000000000.0 },
+    { "option_token": "420", "max_freq_hz": 20000000000.0 },
+    { "option_token": "021", "supports_pulse": true, "min_pulse_width_s": 2.0e-7 }
+  ]
+}

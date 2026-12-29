@@ -1,0 +1,82 @@
+{
+  "profile_id": "anritsu_mg3710e",
+  "manufacturer": "Anritsu",
+  "model": "MG3710E",
+  "idn_match": "MG3710E",
+  "capabilities": {
+    "manufacturer": "Anritsu",
+    "model": "MG3710E",
+    "profile_id": "anritsu_mg3710e",
+    "supported_roles": [
+      "Source",
+      "AuxSource"
+    ],
+    "freq_range": {
+      "min_hz": 100000.0,
+      "max_hz": 6000000000.0
+    },
+    "power_range": {
+      "min_dbm": -144.0,
+      "max_dbm": 23.0
+    },
+    "supports_pulse": true,
+    "min_pulse_width_s": 1e-07,
+    "max_prf_hz": 2000000.0,
+    "supports_ext_trigger": true,
+    "supports_10mhz_ref": true,
+    "num_channels": 2,
+    "num_ports": 2,
+    "max_voltage_v": 0.0,
+    "max_current_a": 0.0,
+    "min_rbw_hz": 0.0,
+    "settling_time_s": 0.002
+  },
+  "quirks": {
+    "dialect": "scpi",
+    "eol": "\n",
+    "nan_overrange_threshold": 9e+36,
+    "csv_value_column": 0,
+    "force_ascii_data": true,
+    "force_byte_order_swap": true,
+    "init_cont_off_before_fetch": true,
+    "use_opc_sync": true,
+    "drain_error_queue": false,
+    "settling_delay_ms": 0,
+    "probe_min_max_on_connect": false,
+    "probe_opt_on_connect": true,
+    "response_regex": ""
+  },
+  "init_commands": [
+    "*CLS"
+  ],
+  "commands": {
+    "set_freq": ":SOUR:FREQ {hz}",
+    "get_freq": ":SOUR:FREQ?",
+    "set_power": ":SOUR:POW {dbm}",
+    "get_power": ":SOUR:POW?",
+    "set_rf_enable": ":OUTP {en}",
+    "set_pulse_enable": ":SOUR:PULM:STAT {en}",
+    "set_pulse_period": ":SOUR:PULM:INT:PER {period}",
+    "set_pulse_width": ":SOUR:PULM:INT:PWID {width}",
+    "set_pulse_delay": ":SOUR:PULM:INT:DEL {delay}",
+    "set_pulse_source": ":SOUR:PULM:SOUR {trig_src}",
+    "freq_min_query": ":SOUR:FREQ? MIN",
+    "freq_max_query": ":SOUR:FREQ? MAX",
+    "pow_min_query": ":SOUR:POW? MIN",
+    "pow_max_query": ":SOUR:POW? MAX"
+  },
+  "option_overrides": [
+    {
+      "option_token": "OPT032",
+      "max_freq_hz": 2700000000.0
+    },
+    {
+      "option_token": "OPT034",
+      "max_freq_hz": 4000000000.0
+    },
+    {
+      "option_token": "OPT036",
+      "max_freq_hz": 6000000000.0
+    }
+  ]
+}

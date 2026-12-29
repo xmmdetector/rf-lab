@@ -1,0 +1,66 @@
+{
+  "profile_id": "keysight_u2000a",
+  "manufacturer": "Keysight Technologies",
+  "model": "U2000A",
+  "idn_match": "U2000A",
+  "capabilities": {
+    "manufacturer": "Keysight Technologies",
+    "model": "U2000A",
+    "profile_id": "keysight_u2000a",
+    "supported_roles": [
+      "Pin",
+      "Pout"
+    ],
+    "freq_range": {
+      "min_hz": 10000000.0,
+      "max_hz": 18000000000.0
+    },
+    "power_range": {
+      "min_dbm": -60.0,
+      "max_dbm": 20.0
+    },
+    "supports_pulse": false,
+    "min_pulse_width_s": 0.0,
+    "max_prf_hz": 0.0,
+    "supports_ext_trigger": false,
+    "supports_10mhz_ref": false,
+    "num_channels": 1,
+    "num_ports": 1,
+    "max_voltage_v": 0.0,
+    "max_current_a": 0.0,
+    "min_rbw_hz": 0.0,
+    "settling_time_s": 0.005
+  },
+  "quirks": {
+    "dialect": "scpi",
+    "eol": "\n",
+    "nan_overrange_threshold": 9e+36,
+    "csv_value_column": 0,
+    "force_ascii_data": true,
+    "force_byte_order_swap": true,
+    "init_cont_off_before_fetch": true,
+    "use_opc_sync": true,
+    "drain_error_queue": false,
+    "settling_delay_ms": 0,
+    "probe_min_max_on_connect": false,
+    "probe_opt_on_connect": true,
+    "response_regex": ""
+  },
+  "init_commands": [
+    "*CLS",
+    ":UNIT:POW DBM"
+  ],
+  "commands": {
+    "sensor_set_freq": ":SENS:FREQ {hz}",
+    "sensor_trig_source": ":TRIG:SOUR {trig_src}",
+    "sensor_gate_delay": ":SENS:SWE:OFFS:TIME {delay}",
+    "sensor_gate_width": ":SENS:SWE:TIME {width}",
+    "sensor_zero_cal": ":CAL:ZERO:AUTO ONCE",
+    "sensor_init_cont": ":INIT:CONT {en}",
+    "sensor_init": ":INIT:IMM",
+    "sensor_fetch": ":FETC?",
+    "sensor_freq_min_query": ":SENS:FREQ? MIN",
+    "sensor_freq_max_query": ":SENS:FREQ? MAX"
+  },
+  "option_overrides": []
+}

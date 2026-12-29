@@ -1,0 +1,56 @@
+{
+  "profile_id": "keysight_n4000a",
+  "manufacturer": "Keysight Technologies",
+  "model": "N4000A",
+  "idn_match": "N4000A",
+  "capabilities": {
+    "manufacturer": "Keysight Technologies",
+    "model": "N4000A",
+    "profile_id": "keysight_n4000a",
+    "supported_roles": [
+      "NoiseSource"
+    ],
+    "freq_range": {
+      "min_hz": 10000000.0,
+      "max_hz": 18000000000.0
+    },
+    "power_range": {
+      "min_dbm": 0.0,
+      "max_dbm": 6.0
+    },
+    "supports_pulse": false,
+    "min_pulse_width_s": 0.0,
+    "max_prf_hz": 0.0,
+    "supports_ext_trigger": false,
+    "supports_10mhz_ref": false,
+    "num_channels": 1,
+    "num_ports": 1,
+    "max_voltage_v": 28.0,
+    "max_current_a": 0.1,
+    "min_rbw_hz": 0.0,
+    "settling_time_s": 0.005
+  },
+  "quirks": {
+    "dialect": "scpi",
+    "eol": "\n",
+    "nan_overrange_threshold": 9e+36,
+    "csv_value_column": 0,
+    "force_ascii_data": true,
+    "force_byte_order_swap": true,
+    "init_cont_off_before_fetch": false,
+    "use_opc_sync": true,
+    "drain_error_queue": false,
+    "settling_delay_ms": 0,
+    "probe_min_max_on_connect": false,
+    "probe_opt_on_connect": false,
+    "response_regex": ""
+  },
+  "init_commands": [
+    "*CLS"
+  ],
+  "commands": {
+    "ns_set_enable": ":SOUR:NOIS:STAT {en}",
+    "ns_get_enr": ":SOUR:NOIS:ENR? {hz}"
+  },
+  "option_overrides": []
+}

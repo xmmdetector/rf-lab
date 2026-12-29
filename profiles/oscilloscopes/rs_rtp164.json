@@ -1,0 +1,59 @@
+{
+  "profile_id": "rs_rtp164",
+  "manufacturer": "Rohde & Schwarz",
+  "model": "RTP164",
+  "idn_match": "RTP164",
+  "capabilities": {
+    "manufacturer": "Rohde & Schwarz",
+    "model": "RTP164",
+    "profile_id": "rs_rtp164",
+    "supported_roles": [
+      "Oscilloscope"
+    ],
+    "freq_range": {
+      "min_hz": 0.0,
+      "max_hz": 16000000000.0
+    },
+    "power_range": {
+      "min_dbm": 0.0,
+      "max_dbm": 0.0
+    },
+    "supports_pulse": false,
+    "min_pulse_width_s": 0.0,
+    "max_prf_hz": 0.0,
+    "supports_ext_trigger": true,
+    "supports_10mhz_ref": true,
+    "num_channels": 4,
+    "num_ports": 4,
+    "max_voltage_v": 5.0,
+    "max_current_a": 0.0,
+    "min_rbw_hz": 0.0,
+    "settling_time_s": 0.002
+  },
+  "quirks": {
+    "dialect": "scpi",
+    "eol": "\n",
+    "nan_overrange_threshold": 9e+36,
+    "csv_value_column": 0,
+    "force_ascii_data": true,
+    "force_byte_order_swap": true,
+    "init_cont_off_before_fetch": false,
+    "use_opc_sync": true,
+    "drain_error_queue": true,
+    "settling_delay_ms": 0,
+    "probe_min_max_on_connect": false,
+    "probe_opt_on_connect": true,
+    "response_regex": ""
+  },
+  "init_commands": [
+    "*CLS"
+  ],
+  "commands": {
+    "scope_srate": ":ACQ:SRAT {hz}",
+    "scope_points": ":ACQ:POIN {points}",
+    "scope_vrange": ":CHAN1:RANG {v}",
+    "scope_init": ":SING",
+    "scope_fetch": ":WAV:DATA? CHAN{ch}"
+  },
+  "option_overrides": []
+}

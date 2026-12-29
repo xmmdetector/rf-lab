@@ -4,6 +4,8 @@
 
 Built to replace vendor-locked legacy test software (Keysight PathWave / BenchVue / VEE / NI LabVIEW) across mixed benchtop (**VISA / Raw TCP-SCPI / HiSLIP**) and modular (**PXIe / IVI-C**) RF hardware.
 
+![RF Lab Studio](docs/screenshots/studio-runs-dark.png)
+
 ## Capabilities
 
 - **14 Instrument Roles:** `Source`, `Pin`, `Pout`, `Bias`, `Chronograph`, `VNA`, `SpectrumAnalyzer`, `SwitchMatrix`, `NoiseSource`, `Oscilloscope`, `AWG`, `LoadPullTuner`, `WaferProber`, `AuxSource`.
